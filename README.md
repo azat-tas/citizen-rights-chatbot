@@ -28,13 +28,13 @@ The application provides a simple and interactive shopping assistant interface b
 
 # ✨ Features
 
-- 🔍 Semantic search with Sentence Transformers
+- 🔍 Semantic search using Sentence Transformers
 - 📚 Retrieval-Augmented Generation (RAG)
 - ⚡ FAISS vector similarity search
 - 🤖 Google Gemini powered responses
 - 💬 Modern Streamlit chat interface
-- 🌐 Hugging Face Spaces deployment
-- 🇹🇷 Turkish language support
+- 🌐 Deployed on Hugging Face Spaces
+- 🇹🇷 Supports Turkish product review queries
 
 ---
 
@@ -63,15 +63,13 @@ Generated Answer
 
 # 📊 Dataset
 
-**Dataset**
+**Dataset:** Turkish Product Reviews Dataset
 
-Turkish Product Reviews Dataset
-
-- Original dataset: **235,000+ Turkish product reviews**
-- Indexed reviews used in this project: **20,000**
+- Original dataset size: **235,000+ Turkish product reviews**
+- Reviews indexed in this demo: **20,000**
 - Balanced subset of positive and negative reviews
 
-A reduced subset was used to decrease embedding generation time while preserving representative review diversity.
+A reduced subset was selected to decrease embedding generation time while preserving representative review diversity.
 
 ---
 
@@ -81,7 +79,7 @@ A reduced subset was used to decrease embedding generation time while preserving
 |-----------|--------------|
 | Language | Python |
 | Interface | Streamlit |
-| Embedding | Sentence Transformers |
+| Embedding Model | Sentence Transformers |
 | Vector Database | FAISS |
 | Large Language Model | Google Gemini |
 | Numerical Computing | NumPy |
@@ -91,13 +89,14 @@ A reduced subset was used to decrease embedding generation time while preserving
 # 📂 Project Structure
 
 ```text
-Turkce-Urun-Yorumu-Chatbotu/
+turkish-product-review-rag-chatbot/
 │
 ├── app.py
 ├── requirements.txt
 ├── meta_veri.pkl
 ├── vektor_indeksi.faiss
 ├── README.md
+├── LICENSE
 └── screenshots/
     ├── main-interface.png
     └── chat-example.png
@@ -119,21 +118,49 @@ Turkce-Urun-Yorumu-Chatbotu/
 
 ---
 
+# 💡 Example Questions
+
+Try asking questions such as:
+
+- Kablosuz kulaklıklar hakkında yorumlarda en çok ne söyleniyor?
+- Robot süpürgelerin en çok şikâyet edilen özellikleri neler?
+- Oyun için klavye alırken hangi özelliklere dikkat etmeliyim?
+- Telefonların kamera kalitesi hakkında kullanıcılar ne düşünüyor?
+- Laptopların pil ömrüyle ilgili genel görüşler nasıl?
+
+---
+
 # ▶️ Installation
 
 Clone the repository
 
 ```bash
-git clone https://github.com/azat-tas/Turkce-Urun-Yorumu-Chatbotu.git
+git clone https://github.com/azat-tas/turkish-product-review-rag-chatbot.git
 ```
 
 Move into the project directory
 
 ```bash
-cd Turkce-Urun-Yorumu-Chatbotu
+cd turkish-product-review-rag-chatbot
 ```
 
-Install the required packages
+### (Recommended) Create a Virtual Environment
+
+Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+macOS / Linux
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -145,11 +172,17 @@ Run the application
 streamlit run app.py
 ```
 
+The application will be available at:
+
+```text
+http://localhost:8501
+```
+
 ---
 
 # 🔑 Environment Variables
 
-Create the following environment variable before starting the application.
+Create the following environment variable before running the application:
 
 ```text
 GOOGLE_API_KEY_STREAMLIT=YOUR_GEMINI_API_KEY
@@ -160,7 +193,7 @@ GOOGLE_API_KEY_STREAMLIT=YOUR_GEMINI_API_KEY
 # ⚠️ Limitations
 
 - The chatbot answers questions only using the indexed review dataset.
-- Products that are not represented in the dataset may receive limited or no information.
+- Products not represented in the dataset may receive limited or no information.
 - This demo indexes **20,000 reviews**, not the complete dataset.
 - Response quality depends on the retrieved review context.
 
